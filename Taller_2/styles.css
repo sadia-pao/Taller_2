@@ -1,0 +1,91 @@
+/* ===== GENERAL ===== */
+body{
+    margin:0;
+    background:#d9d9d9;
+    font-family:Garamond, Georgia, serif;
+}
+
+/* ===== CONTENEDOR ===== */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+    border:2px solid #e4b96b;
+    box-sizing:border-box;
+    margin-top:23px;
+}
+
+/* ===== GRID BASE ===== */
+.cards{
+    display:grid;
+    gap:20px;
+}
+
+/* ===== TARJETAS ===== */
+.card{
+    background:#efe3cd;
+    border:2px solid #e4b96b;
+    border-radius:12px;
+    padding:15px;
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+/* ============================= */
+/* 📱 CELULAR */
+/* ============================= */
+@media (max-width:599px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ============================= */
+/* 📲 TABLET */
+/* ============================= */
+@media (min-width:600px) and (max-width:999px){
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    /* último cuadro ocupa todo */
+    .card:last-child{
+        grid-column:1 / -1;
+        display:flex;
+        align-items:center;
+        gap:20px;
+    }
+
+    /* imagen izquierda */
+    .card:last-child img{
+        width:40%;
+        height:200px;
+    }
+}
+
+/* ============================= */
+/* 💻 LAPTOP / ESCRITORIO */
+/* ============================= */
+@media (min-width:1000px){
+
+    .cards{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    /* vuelve normal */
+    .card:last-child{
+        display:block;
+    }
+
+    .card:last-child img{
+        width:100%;
+    }
+}
